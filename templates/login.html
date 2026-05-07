@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(to right, #141e30, #243b55);
+}
+
+/* center */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* card */
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 12px;
+    color: white;
+    width: 340px;
+    animation: fadeIn 1s ease;
+}
+
+/* animation */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* inputs */
+.input-box {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* eye icon */
+.eye {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    cursor: pointer;
+    color: black;
+}
+
+/* button */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #00c6ff;
+    color: white;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0072ff;
+}
+
+/* links */
+.links {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.links a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin-top: 5px;
+}
+
+.links a:hover {
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="center">
+
+<div class="card">
+
+<h2 style="text-align:center;">Smart Attendance</h2>
+<p style="text-align:center;">Login to your account</p>
+
+<form method="post">
+
+<input type="email" name="email" placeholder="Enter Email" required><br><br>
+
+<div class="input-box">
+<input type="password" id="password" name="password" placeholder="Enter Password" required>
+<span class="eye" onclick="togglePassword()">👁</span>
+</div>
+
+<br>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="links">
+<a href="/forgot">Forgot Password?</a>
+<a href="/register">Create New Account</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function togglePassword() {
+    var x = document.getElementById("password");
+    if (x.type === "password") {
+        x.type = "text";
+    } else {
+        x.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>
